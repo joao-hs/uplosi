@@ -201,12 +201,13 @@ type AzureConfig struct {
 }
 
 type GCPConfig struct {
-	Project     string `toml:"project,omitempty"`
-	Location    string `toml:"location,omitempty"`
-	ImageName   string `toml:"imageName,omitempty" template:"true"`
-	ImageFamily string `toml:"imageFamily,omitempty" template:"true"`
-	Bucket      string `toml:"bucket,omitempty" template:"true"`
-	BlobName    string `toml:"blobName,omitempty" template:"true"`
+	Project      string `toml:"project,omitempty"`
+	Location     string `toml:"location,omitempty"`
+	ImageName    string `toml:"imageName,omitempty" template:"true"`
+	ImageFamily  string `toml:"imageFamily,omitempty" template:"true"`
+	PublishImage bool   `toml:"publishImage,omitempty" template:"true"`
+	Bucket       string `toml:"bucket,omitempty" template:"true"`
+	BlobName     string `toml:"blobName,omitempty" template:"true"`
 }
 
 type OpenStackConfig struct {

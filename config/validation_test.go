@@ -384,12 +384,13 @@ func validConfig() Config {
 			DiskName:            "my-disk",
 		},
 		GCP: GCPConfig{
-			Project:     "my-project",
-			Location:    "us-central1",
-			ImageName:   "my-image",
-			ImageFamily: "my-family",
-			Bucket:      "my-bucket",
-			BlobName:    "my-blob",
+			Project:      "my-project",
+			Location:     "us-central1",
+			ImageName:    "my-image",
+			ImageFamily:  "my-family",
+			PublishImage: true,
+			Bucket:       "my-bucket",
+			BlobName:     "my-blob",
 		},
 	}
 }

@@ -1,6 +1,5 @@
 # Uplosi — Upload OS images to cloud provider
 
-
 # Installation
 
 With Go installed on your system, run the following command:
@@ -44,7 +43,6 @@ Namely, the following files are read:
 
 - `uplosi.conf` — the main configuration file, read first
 - `uplosi.conf.d/*.conf` — (optional) additional configuration files, read in alphabetical order
-
 
 Any settings specified in the additional configuration files will override the settings specified in the main configuration file.
 The configuration has the following structure:
@@ -365,6 +363,14 @@ Name of the image to create. Example: `"my-image-1-0-0"`.
 - Template: yes
 
 Family that the image belongs to. Example: `"my-image"`.
+
+### `base.gcp.publishImage` / `variant.<name>.gcp.publishImage`
+
+- Default: `true`
+- Required: no
+- Template: yes
+
+If set, the image becomes publicly available after being created.
 
 ### `base.gcp.bucket` / `variant.<name>.gcp.bucket`
 

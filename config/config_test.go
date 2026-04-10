@@ -175,12 +175,13 @@ func fullConfig() Config {
 			DiskName:            "disk-name",
 		},
 		GCP: GCPConfig{
-			Project:     "project",
-			Location:    "location",
-			ImageName:   "image-name-template",
-			ImageFamily: "image-family",
-			Bucket:      "bucket",
-			BlobName:    "blob-name",
+			Project:      "project",
+			Location:     "location",
+			ImageName:    "image-name-template",
+			ImageFamily:  "image-family",
+			PublishImage: true,
+			Bucket:       "bucket",
+			BlobName:     "blob-name",
 		},
 	}
 }

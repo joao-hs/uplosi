@@ -120,22 +120,24 @@ func (u *Uploader) createImage(ctx context.Context) (string, error) {
 	if err := op.Wait(ctx); err != nil {
 		return "", fmt.Errorf("waiting for image to be created: %w", err)
 	}
-	policy := &computepb.Policy{
-		Bindings: []*computepb.Binding{
-			{
-				Role:    toPtr("roles/compute.imageUser"),
-				Members: []string{"allAuthenticatedUsers"},
+	if u.config.GCP.PublishImage {
+		policy := &computepb.Policy{
+			Bindings: []*computepb.Binding{
+				{
+					Role:    toPtr("roles/compute.imageUser"),
+					Members: []string{"allAuthenticatedUsers"},
+				},
 			},
-		},
-	}
-	if _, err = imageC.SetIamPolicy(ctx, &computepb.SetIamPolicyImageRequest{
-		Resource: imageName,
-		Project:  u.config.GCP.Project,
-		GlobalSetPolicyRequestResource: &computepb.GlobalSetPolicyRequest{
-			Policy: policy,
-		},
-	}); err != nil {
-		return "", fmt.Errorf("setting iam policy: %w", err)
+		}
+		if _, err = imageC.SetIamPolicy(ctx, &computepb.SetIamPolicyImageRequest{
+			Resource: imageName,
+			Project:  u.config.GCP.Project,
+			GlobalSetPolicyRequestResource: &computepb.GlobalSetPolicyRequest{
+				Policy: policy,
+			},
+		}); err != nil {
+			return "", fmt.Errorf("setting iam policy: %w", err)
+		}
 	}
 	image, err := imageC.Get(ctx, &computepb.GetImageRequest{
 		Image:   imageName,
